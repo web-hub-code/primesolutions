@@ -1,0 +1,1450 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Prime Solutions | Premier Web Architecture & IT Agency by M Nazim</title>
+    <meta name="description" content="Prime Solutions by Muhammad Nazim provides high-end web development, AI automation, and secure Fintech systems. Expert IT solutions for global enterprises.">
+    <meta name="author" content="Muhammad Nazim">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <!-- Firebase SDKs Integration -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+      import { getAuth, signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+      import { getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, deleteDoc, serverTimestamp, query, orderBy, onSnapshot, where, limit } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyCMG6KG_oD8cjEk4YpbxXik-C5q8K5MDHk",
+        authDomain: "dark-web-9.firebaseapp.com",
+        databaseURL: "https://dark-web-9-default-rtdb.firebaseio.com",
+        projectId: "dark-web-9",
+        storageBucket: "dark-web-9.firebasestorage.app",
+        messagingSenderId: "564328425161",
+        appId: "1:564328425161:web:eb109ab77356dafe7f4f18"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      
+      window.auth = auth;
+      window.db = db;
+      window.GoogleAuthProvider = GoogleAuthProvider;
+      window.signInWithPopup = signInWithPopup;
+      window.createUserWithEmailAndPassword = createUserWithEmailAndPassword;
+      window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.signOut = signOut;
+      window.onAuthStateChanged = onAuthStateChanged;
+      window.collection = collection;
+      window.addDoc = addDoc;
+      window.getDocs = getDocs;
+      window.doc = doc;
+      window.getDoc = getDoc;
+      window.setDoc = setDoc;
+      window.deleteDoc = deleteDoc;
+      window.serverTimestamp = serverTimestamp;
+      window.query = query;
+      window.orderBy = orderBy;
+      window.onSnapshot = onSnapshot;
+      window.where = where;
+      window.limit = limit;
+    </script>
+
+    <style>
+        :root {
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #a855f7;
+            --bg: #050811;
+            --bg-alt: #0b101d;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-hover: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --gold: #fbbf24;
+            --whatsapp: #25d366;
+        }
+
+        .light-mode {
+            --primary: #0284c7;
+            --secondary: #0ea5e9;
+            --accent: #7c3aed;
+            --bg: #f8fafc;
+            --bg-alt: #f1f5f9;
+            --card-bg: #ffffff;
+            --card-hover: #f8fafc;
+            --border: rgba(0, 0, 0, 0.08);
+            --text-color: #0f172a;
+            --text-muted: #475569;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, h4, .brand-font { font-family: 'Outfit', sans-serif; }
+        
+        body { background: var(--bg); color: var(--text-color); overflow-x: hidden; line-height: 1.6; transition: background 0.3s, color 0.3s; }
+
+        .ambient-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
+        .orb-1 { position: absolute; top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary); filter: blur(220px); opacity: 0.12; border-radius: 50%; }
+        .orb-2 { position: absolute; bottom: 10%; right: -10%; width: 600px; height: 600px; background: var(--accent); filter: blur(240px); opacity: 0.12; border-radius: 50%; }
+
+        .top-ticker { background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; flex-wrap: wrap; gap: 10px; }
+        .tz-group, .crypto-group { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+        .ticker-item { display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+        .ticker-item strong { color: var(--text-color); }
+        .ticker-item i { color: var(--primary); }
+
+        .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(5, 8, 17, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .light-mode .navbar { background: rgba(255, 255, 255, 0.9); }
+        .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-color); }
+        .nav-logo { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; cursor: pointer; transition: 0.3s; padding: 2px; }
+        .nav-logo:hover { transform: rotate(10deg) scale(1.08); }
+        .nav-brand span { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-links { display: flex; gap: 28px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions { display: flex; gap: 10px; align-items: center; }
+        .theme-dots { display: flex; gap: 6px; margin-right: 8px; }
+        .color-dot { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 2px solid rgba(255,255,255,0.4); transition: 0.2s; }
+        .color-dot:hover { transform: scale(1.25); }
+        .icon-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-color); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        .section { padding: 90px 5%; max-width: 1320px; margin: 0 auto; }
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 55px; }
+        .badge-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 50px; background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.25); color: var(--primary); font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px; }
+        .section-title { font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 15px; }
+        .section-subtitle { color: var(--text-muted); font-size: 1rem; }
+
+        .hero { padding: 80px 5% 100px; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; }
+        .hero h1 { font-size: 3.6rem; font-weight: 800; line-height: 1.12; margin-bottom: 20px; letter-spacing: -1px; }
+        .gradient-text { background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; max-width: 580px; }
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+        
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #000; padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; box-shadow: 0 10px 25px rgba(0, 242, 254, 0.25); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0, 242, 254, 0.4); }
+        
+        .btn-outline { background: var(--card-bg); color: var(--text-color); padding: 14px 28px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; border: 1px solid var(--border); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .btn-outline:hover { border-color: var(--primary); background: var(--card-hover); transform: translateY(-3px); }
+
+        .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 25px; border-top: 1px solid var(--border); }
+        .stat-box h3 { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .stat-box p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+        .hero-visual { position: relative; }
+        .hero-img-card { position: relative; border-radius: 28px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 25px 60px rgba(0,0,0,0.5); }
+        .hero-img-card img { width: 100%; height: 480px; object-fit: cover; display: block; transition: 0.5s; }
+        .hero-img-card:hover img { transform: scale(1.03); }
+        .floating-ceo-card { position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(5, 8, 17, 0.88); backdrop-filter: blur(20px); border: 1px solid var(--border); padding: 16px 20px; border-radius: 20px; display: flex; align-items: center; justify-content: space-between; }
+        .light-mode .floating-ceo-card { background: rgba(255, 255, 255, 0.94); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 30px; }
+
+        .glass-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 24px; padding: 30px; transition: 0.35s; backdrop-filter: blur(20px); position: relative; overflow: hidden; }
+        .glass-card:hover { transform: translateY(-6px); border-color: rgba(0, 242, 254, 0.35); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+
+        .service-icon { width: 56px; height: 56px; border-radius: 16px; background: rgba(0, 242, 254, 0.1); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px; border: 1px solid rgba(0, 242, 254, 0.2); }
+
+        .filter-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 35px; flex-wrap: wrap; }
+        .filter-btn { background: var(--card-bg); border: 1px solid var(--border); color: var(--text-color); padding: 9px 20px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+
+        .portfolio-card { padding: 0; display: flex; flex-direction: column; }
+        .portfolio-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid var(--border); }
+        .portfolio-body { padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+        .calc-option { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+        .calc-option:hover { border-color: var(--primary); }
+        .calc-option input { accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer; }
+
+        .form-input, .form-select { width: 100%; padding: 13px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 14px; color: var(--text-color); font-size: 0.9rem; margin-bottom: 14px; outline: none; transition: 0.3s; }
+        .light-mode .form-input, .light-mode .form-select { background: #f8fafc; }
+        .form-input:focus, .form-select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15); }
+        .form-select option { background: #0b101d; color: #fff; }
+
+        .pay-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 0.85rem; }
+        .timeline { position: relative; padding-left: 22px; margin-top: 15px; border-left: 2px dashed var(--border); }
+        .timeline-item { position: relative; margin-bottom: 14px; font-size: 0.85rem; }
+        .timeline-item::before { content: ''; position: absolute; left: -27.5px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+        .timeline-item.completed::before { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+        .timeline-item.completed { color: var(--primary); font-weight: 600; }
+
+        .faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+        .faq-q { padding: 18px 22px; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-a { padding: 0 22px 18px; font-size: 0.88rem; color: var(--text-muted); display: none; }
+
+        .whatsapp-float { position: fixed; bottom: 25px; left: 25px; background: var(--whatsapp); color: #fff; width: 58px; height: 58px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.7rem; box-shadow: 0 8px 25px rgba(37,211,102,0.4); z-index: 9998; text-decoration: none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        #toast-container { position: fixed; top: 80px; right: 25px; z-index: 100002; display: flex; flex-direction: column; gap: 10px; }
+        .prime-toast { background: var(--bg-alt); border: 1px solid var(--primary); color: var(--text-color); padding: 14px 22px; border-radius: 14px; font-size: 0.85rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        #eagle-eye-modal { display: none; position: fixed; inset: 0; background: rgba(5,8,17,0.92); z-index: 100000; justify-content: center; align-items: center; backdrop-filter: blur(20px); }
+        .eagle-box { background: var(--bg-alt); border: 1px solid var(--primary); padding: 35px; border-radius: 28px; text-align: center; width: 90%; max-width: 400px; }
+        #admin-panel-modal { display: none; position: fixed; inset: 0; background: rgba(5,8,17,0.97); z-index: 100001; padding: 20px; overflow-y: auto; }
+        .user-row-admin { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 14px; border-radius: 14px; margin-bottom: 10px; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+        footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 60px 5% 30px; margin-top: 60px; }
+        .footer-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .social-icons { display: flex; gap: 14px; margin-top: 15px; }
+        .social-icons a { width: 40px; height: 40px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text-color); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.3s; }
+        .social-icons a:hover { background: var(--primary); color: #000; transform: translateY(-3px); }
+
+        @media (max-width: 960px) {
+            .hero { grid-template-columns: 1fr; padding-top: 40px; }
+            .hero h1 { font-size: 2.6rem; }
+            .nav-links { display: none; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.chatzy.ai/icons/5ab07987-b5db-477c-82ff-1287e0883acb"/>
+    <script src="https://cdn.chatzy.ai/icons/56706cc4-b3ba-4eba-9610-f2fb07008a5c" id="aa57a55f-5af4-4c4e-8f61-176dd9b8d5d2" class="chatzy_widget_script" defer></script>
+</head>
+<body>
+
+    <div id="toast-container"></div>
+    <div class="ambient-bg"><div class="orb-1"></div><div class="orb-2"></div></div>
+
+    <!-- Top Ticker Bar -->
+    <div class="top-ticker">
+        <div class="tz-group">
+            <div class="ticker-item"><i class="fas fa-clock"></i> NYC: <strong id="tz-nyc">--:--</strong></div>
+            <div class="ticker-item"><i class="fas fa-clock"></i> LON: <strong id="tz-lon">--:--</strong></div>
+            <div class="ticker-item"><i class="fas fa-clock"></i> DXB: <strong id="tz-dxb">--:--</strong></div>
+            <div class="ticker-item"><i class="fas fa-clock"></i> ISL: <strong id="tz-isl">--:--</strong></div>
+        </div>
+        <div class="crypto-group">
+            <div class="ticker-item"><i class="fas fa-dollar-sign"></i> USD/PKR: <strong>278.50</strong></div>
+            <div class="ticker-item"><i class="fab fa-bitcoin" style="color:var(--gold);"></i> BTC: <strong id="rate-btc">Loading...</strong></div>
+            <div class="ticker-item"><i class="fab fa-ethereum" style="color:var(--accent);"></i> ETH: <strong id="rate-eth">Loading...</strong></div>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+        <a href="#home" class="nav-brand">
+            <img src="Screenshot_2026-04-12-10-02-54-39.png" class="nav-logo" id="eagleLogo" alt="Muhammad Nazim CEO">
+            <span>PRIME SOLUTIONS</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#estimator">Cost Estimator</a>
+            <a href="#portal">Client Hub</a>
+            <a href="#booking">Book Demo</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+            <div class="theme-dots">
+                <div class="color-dot" style="background:#00f2fe;" onclick="setThemeAccent('#00f2fe', '#4facfe')" title="Cyan Neon"></div>
+                <div class="color-dot" style="background:#fbbf24;" onclick="setThemeAccent('#fbbf24', '#f59e0b')" title="Royal Gold"></div>
+                <div class="color-dot" style="background:#10b981;" onclick="setThemeAccent('#10b981', '#059669')" title="Emerald"></div>
+                <div class="color-dot" style="background:#f43f5e;" onclick="setThemeAccent('#f43f5e', '#e11d48')" title="Crimson"></div>
+            </div>
+            <button class="icon-btn" onclick="toggleTheme()" title="Switch Light/Dark Mode"><i class="fas fa-adjust" id="theme-icon"></i></button>
+            <a href="#portal" class="btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">Client Login</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div data-aos="fade-right">
+            <div class="badge-pill"><i class="fas fa-sparkles"></i> Global IT Enterprise Agency</div>
+            <h1>Engineering Next-Gen <span class="gradient-text">Digital Ecosystems</span></h1>
+            <p>Led by CEO <strong>Muhammad Nazim</strong>, Prime Solutions builds high-performance custom web architectures, AI automation suites, and secure Fintech platforms for global enterprises.</p>
+            
+            <div class="hero-btns">
+                <a href="#booking" class="btn-primary"><i class="fas fa-rocket"></i> Get Free Demo & Quote</a>
+                <a href="https://chat.whatsapp.com/D6QqMvZFBqLE4Hu4MsYEL5?s=cl&p=a&ilr=1" target="_blank" class="btn-outline" style="border-color: var(--whatsapp);"><i class="fab fa-whatsapp" style="color:var(--whatsapp);"></i> Join WhatsApp Community</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <h3>150+</h3>
+                    <p>Enterprise Projects Delivered</p>
+                </div>
+                <div class="stat-box">
+                    <h3>99.9%</h3>
+                    <p>Uptime & Cloud Security</p>
+                </div>
+                <div class="stat-box">
+                    <h3>24/7</h3>
+                    <p>Global Dedicated Support</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual" data-aos="fade-left">
+            <div class="hero-img-card">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80" alt="Modern Tech Architecture">
+                <div class="floating-ceo-card">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="Screenshot_2026-04-12-10-02-54-39.png" style="width:48px; height:48px; border-radius:50%; border:2px solid var(--primary); object-fit:cover; padding:1px;" alt="M Nazim">
+                        <div>
+                            <h4 style="font-size:0.95rem; margin:0;">Muhammad Nazim</h4>
+                            <span style="font-size:0.75rem; color:var(--primary);">Founder & Chief Executive Officer</span>
+                        </div>
+                    </div>
+                    <span class="badge-pill" style="margin:0; font-size:0.65rem;"><i class="fas fa-check-circle"></i> Verified</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <div class="badge-pill"><i class="fas fa-layer-group"></i> Core Capabilities</div>
+            <h2 class="section-title">Enterprise Digital Solutions</h2>
+            <p class="section-subtitle">End-to-end software development tailored for speed, security, and massive scalability.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="glass-card" data-aos="fade-up">
+                <div class="service-icon"><i class="fas fa-code"></i></div>
+                <h3 style="margin-bottom:10px;">Custom Web Architecture</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:15px;">Modern full-stack web applications built with React, Next.js, Firebase, and ultra-fast cloud backends.</p>
+                <span style="font-size:0.8rem; color:var(--primary); font-weight:700;">100% Responsive & SEO Ready &rarr;</span>
+            </div>
+
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-icon"><i class="fas fa-robot"></i></div>
+                <h3 style="margin-bottom:10px;">AI Automation & Chatbots</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:15px;">Intelligent LLM agents, automated lead capture CRM pipelines, and custom business workflow bots.</p>
+                <span style="font-size:0.8rem; color:var(--primary); font-weight:700;">24/7 Autonomous Operations &rarr;</span>
+            </div>
+
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3 style="margin-bottom:10px;">Fintech & Payment Systems</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:15px;">Encrypted investment vaults, multi-currency wallets, and automated payment verification portals.</p>
+                <span style="font-size:0.8rem; color:var(--primary); font-weight:700;">Bank-Grade Encryption &rarr;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SHOWCASE -->
+    <section id="portfolio" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <div class="badge-pill"><i class="fas fa-briefcase"></i> Featured Work</div>
+            <h2 class="section-title">Flagship Deployments</h2>
+            <p class="section-subtitle">Explore live production platforms engineered by Prime Solutions.</p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterWorks('all', this)">All Projects</button>
+            <button class="filter-btn" onclick="filterWorks('automation', this)">Automation</button>
+            <button class="filter-btn" onclick="filterWorks('fintech', this)">Fintech</button>
+            <button class="filter-btn" onclick="filterWorks('chat', this)">Chat Hub</button>
+        </div>
+
+        <div class="grid-3" id="dynamicPortfolioContainer">
+            <div class="glass-card portfolio-card work-item" data-category="automation" data-aos="fade-up">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="WebHub">
+                <div class="portfolio-body">
+                    <div>
+                        <span class="badge-pill" style="font-size:0.65rem;">AUTOMATION</span>
+                        <h3 style="margin-bottom:8px;">WebHub Command Center</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Centralized enterprise dashboard for asset monitoring with real-time API synchronization.</p>
+                    </div>
+                    <a href="https://web-hub-code.github.io/Web-hub/" target="_blank" class="btn-primary" style="width:100%; justify-content:center;">Explore WebHub <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="glass-card portfolio-card work-item" data-category="fintech" data-aos="fade-up" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="MintCrestGold">
+                <div class="portfolio-body">
+                    <div>
+                        <span class="badge-pill" style="font-size:0.65rem; color:var(--gold); border-color:var(--gold);">FINTECH</span>
+                        <h3 style="margin-bottom:8px;">MintCrestGold Platform</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Luxury-grade investment vault system with automated ROI dividend tracking and reporting.</p>
+                    </div>
+                    <a href="https://gtv140.github.io/investment/" target="_blank" class="btn-primary" style="width:100%; justify-content:center; background:linear-gradient(135deg, var(--gold), #d97706);">Access Vault <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+
+            <div class="glass-card portfolio-card work-item" data-category="chat" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="Live Connect">
+                <div class="portfolio-body">
+                    <div>
+                        <span class="badge-pill" style="font-size:0.65rem;">REAL-TIME SUITE</span>
+                        <h3 style="margin-bottom:8px;">Live Connect Suite</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Zero-latency WebSocket communication system built for secure corporate networking.</p>
+                    </div>
+                    <a href="https://gtv140.github.io/Live-chat/" target="_blank" class="btn-primary" style="width:100%; justify-content:center;">Join Network <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE ESTIMATOR & BOOKING -->
+    <section id="estimator" class="section">
+        <div class="grid-2">
+            <div class="glass-card" data-aos="fade-right">
+                <div class="badge-pill"><i class="fas fa-calculator"></i> Instant Quote</div>
+                <h2 style="font-size:1.8rem; margin-bottom:8px;">Interactive Cost Estimator</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Select the modules you need to calculate a live estimate & download an official PDF quote.</p>
+
+                <div style="display:flex; gap:10px; margin-bottom:18px;">
+                    <button class="filter-btn active" id="btn-usd" onclick="switchCalcCurrency('USD')">USD ($)</button>
+                    <button class="filter-btn" id="btn-pkr" onclick="switchCalcCurrency('PKR')">PKR (₨)</button>
+                </div>
+
+                <label class="calc-option">
+                    <span><i class="fas fa-laptop-code" style="color:var(--primary); margin-right:8px;"></i> Custom Website / Web App</span>
+                    <input type="checkbox" class="scope-check" data-usd="500" checked onchange="recalculateEstimate()">
+                </label>
+                <label class="calc-option">
+                    <span><i class="fas fa-database" style="color:var(--primary); margin-right:8px;"></i> Admin Panel & Firebase Database</span>
+                    <input type="checkbox" class="scope-check" data-usd="400" checked onchange="recalculateEstimate()">
+                </label>
+                <label class="calc-option">
+                    <span><i class="fas fa-robot" style="color:var(--primary); margin-right:8px;"></i> AI Chatbot & CRM Integration</span>
+                    <input type="checkbox" class="scope-check" data-usd="600" onchange="recalculateEstimate()">
+                </label>
+                <label class="calc-option">
+                    <span><i class="fas fa-credit-card" style="color:var(--primary); margin-right:8px;"></i> Payment Gateway & Vault Security</span>
+                    <input type="checkbox" class="scope-check" data-usd="500" onchange="recalculateEstimate()">
+                </label>
+
+                <div style="background:rgba(0,242,254,0.08); border:1px dashed var(--primary); padding:20px; border-radius:18px; text-align:center; margin:20px 0;">
+                    <span style="font-size:0.7rem; letter-spacing:1.5px; color:var(--text-muted);">ESTIMATED PROJECT INVESTMENT</span>
+                    <div id="quote-display" style="font-size:2.2rem; font-weight:800; color:var(--primary);">$900.00 USD</div>
+                </div>
+
+                <button class="btn-primary" style="width:100%; justify-content:center;" onclick="generatePDFInvoice()"><i class="fas fa-file-pdf"></i> Download Official PDF Quote</button>
+            </div>
+
+            <div id="booking" class="glass-card" data-aos="fade-left">
+                <div class="badge-pill"><i class="fas fa-calendar-check"></i> Free Consultation</div>
+                <h2 style="font-size:1.8rem; margin-bottom:8px;">Book a Free Live Demo</h2>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Schedule a 1-on-1 strategy session with Muhammad Nazim at zero cost.</p>
+
+                <input type="text" id="bookingName" class="form-input" placeholder="Your Full Name">
+                <input type="email" id="bookingEmail" class="form-input" placeholder="Official Email Address">
+                <select id="bookingService" class="form-select">
+                    <option value="Web Architecture & Development">Web Architecture & Development</option>
+                    <option value="AI Automation Systems">AI Automation Systems</option>
+                    <option value="Secure Fintech Platform">Secure Fintech Platform</option>
+                    <option value="Mobile PWA Development">Mobile PWA Development</option>
+                </select>
+                <input type="date" id="bookingDate" class="form-input">
+                <textarea id="bookingNotes" class="form-input" placeholder="Briefly describe your project goals..." style="height:95px; resize:none;"></textarea>
+
+                <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitServiceBooking()"><i class="fas fa-paper-plane"></i> Confirm Free Demo Booking</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT HUB & PAYMENT PORTAL -->
+    <section id="portal" class="section">
+        <div class="section-header" data-aos="fade-up">
+            <div class="badge-pill"><i class="fas fa-user-shield"></i> Client Workspace</div>
+            <h2 class="section-title">Client Portal & Payment Hub</h2>
+            <p class="section-subtitle">Track project milestones, submit payment proofs, download contracts, and raise support tickets.</p>
+        </div>
+
+        <div class="glass-card" style="max-width: 900px; margin: 0 auto;" data-aos="fade-up">
+            <!-- Logged Out View -->
+            <div id="loggedOutView" style="max-width: 450px; margin: 0 auto; text-align: center;">
+                <h3 style="margin-bottom:8px;">Access Your Client Dashboard</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Sign in with your registered email or Google account.</p>
+
+                <input type="email" id="userEmail" class="form-input" placeholder="Official Email Address">
+                <input type="password" id="userPassword" class="form-input" placeholder="Secure Password">
+
+                <div style="display:flex; gap:10px; margin-bottom:15px;">
+                    <button class="btn-primary" style="flex:1; justify-content:center;" onclick="handleEmailLogin()">Sign In</button>
+                    <button class="btn-outline" style="flex:1; justify-content:center;" onclick="handleEmailRegister()">Register</button>
+                </div>
+
+                <div style="font-size:0.75rem; color:var(--text-muted); margin:15px 0;">OR CONTINUE WITH</div>
+
+                <button class="btn-primary" style="width:100%; justify-content:center; background:#db4437; color:#fff;" onclick="handleGoogleLogin()">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </button>
+            </div>
+
+            <!-- Logged In View -->
+            <div id="loggedInView" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:25px;">
+                    <div style="display:flex; align-items:center; gap:15px;">
+                        <div style="width:56px; height:56px; border-radius:50%; background:var(--primary); color:#000; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800;" id="clientAvatarInitial">P</div>
+                        <div>
+                            <h3 style="margin:0;">Welcome Back, Client</h3>
+                            <p id="clientEmailDisplay" style="font-size:0.85rem; color:var(--text-muted);"></p>
+                        </div>
+                    </div>
+                    <button class="btn-outline" style="border-color:#ff4757; color:#ff4757; padding:10px 18px;" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+                </div>
+
+                <div id="clientBroadcastBanner" style="display:none; background:rgba(0,242,254,0.12); border:1px solid var(--primary); padding:14px; border-radius:14px; margin-bottom:20px; font-size:0.85rem;">
+                    <strong style="color:var(--primary);"><i class="fas fa-bullhorn"></i> Notice from CEO:</strong> <span id="clientBroadcastText"></span>
+                </div>
+
+                <div class="grid-2" style="gap:20px;">
+                    <div>
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border); margin-bottom:20px;">
+                            <h4 id="clientProjectTitle" style="color:var(--primary); margin-bottom:8px;">Custom Enterprise Web Architecture</h4>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Status: <strong id="clientCurrentPhase" style="color:var(--text-color);">Phase 2: Frontend Architecture & Firebase Core</strong></p>
+                            
+                            <div style="width:100%; background:rgba(255,255,255,0.08); height:8px; border-radius:4px; margin-bottom:15px; overflow:hidden;">
+                                <div id="clientProgressBar" style="width:65%; background:linear-gradient(90deg,var(--primary),var(--secondary)); height:100%;"></div>
+                            </div>
+
+                            <div id="projectCompleteCelebrationBox" style="display:none; background:rgba(37,211,102,0.15); border:1px solid var(--whatsapp); padding:14px; border-radius:14px; margin-bottom:15px; text-align:center;">
+                                <h4 style="color:var(--whatsapp); margin-bottom:5px;"><i class="fas fa-check-circle"></i> Project Completed! 🎉</h4>
+                                <a id="clientFinalProjectLink" href="#" target="_blank" class="btn-primary" style="background:var(--whatsapp); color:#fff; padding:8px 16px; font-size:0.8rem;">Access Live Project</a>
+                            </div>
+
+                            <div class="timeline">
+                                <div class="timeline-item completed">UI/UX Wireframing & Design Approved</div>
+                                <div class="timeline-item completed">Frontend Architecture & Firebase Core</div>
+                                <div class="timeline-item">Secure Payment & API Integration</div>
+                                <div class="timeline-item">Final Deployment & SSL Handshake</div>
+                            </div>
+                        </div>
+
+                        <!-- Change Request / Add-On Module -->
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border); margin-bottom:20px;">
+                            <h4 style="color:var(--primary); margin-bottom:10px;"><i class="fas fa-plus-circle"></i> Request Project Change / Add-On</h4>
+                            <input type="text" id="clientChangeTitle" class="form-input" placeholder="Feature or Change Request (e.g., Mobile PWA Version)">
+                            <textarea id="clientChangeDesc" class="form-input" placeholder="Describe specifications..." style="height:70px; resize:none;"></textarea>
+                            <button class="btn-primary" style="width:100%; justify-content:center; padding:10px;" onclick="submitClientChangeRequest()">Submit Change Request</button>
+                        </div>
+
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border); margin-bottom:20px;">
+                            <h4 style="color:var(--primary); margin-bottom:10px;"><i class="fas fa-cloud-download-alt"></i> Secure Document Vault</h4>
+                            <div id="clientVaultContainer" style="font-size:0.8rem; margin-bottom:15px;">
+                                <p style="color:var(--text-muted);">No custom documents assigned yet.</p>
+                            </div>
+
+                            <h4 style="color:var(--gold); margin-bottom:8px; font-size:0.9rem;"><i class="fas fa-share-alt"></i> Affiliate Referral Link</h4>
+                            <div style="display:flex; gap:8px;">
+                                <input type="text" id="clientReferralLink" class="form-input" readonly style="margin:0; font-size:0.75rem;">
+                                <button class="btn-primary" style="padding:10px 15px;" onclick="copyReferralLink()">Copy</button>
+                            </div>
+                        </div>
+
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border);">
+                            <h4 style="color:var(--primary); margin-bottom:10px;"><i class="fas fa-ticket-alt"></i> Raise Support Ticket</h4>
+                            <input type="text" id="clientTicketInput" class="form-input" placeholder="Describe issue or update request...">
+                            <button class="btn-primary" style="width:100%; justify-content:center; padding:10px;" onclick="submitClientTicket()">Submit Ticket</button>
+                            <div id="clientTicketsListContainer" style="margin-top:12px; max-height:110px; overflow-y:auto; font-size:0.8rem;"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border); margin-bottom:20px;">
+                            <h4 style="color:var(--primary); margin-bottom:12px;"><i class="fas fa-wallet"></i> Official Payment Channels</h4>
+                            <div class="pay-row"><span><i class="fas fa-mobile-alt" style="color:var(--whatsapp);"></i> Easypaisa</span> <strong>03379827882</strong></div>
+                            <div class="pay-row"><span><i class="fas fa-mobile-alt" style="color:var(--gold);"></i> JazzCash</span> <strong>03705519562</strong></div>
+                            <div class="pay-row"><span><i class="fas fa-credit-card" style="color:var(--primary);"></i> Sadapay</span> <strong>03705519562</strong></div>
+                            <div class="pay-row"><span><i class="fas fa-globe" style="color:var(--accent);"></i> Payoneer (Intl)</span> <strong>96803384</strong></div>
+                        </div>
+
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border); margin-bottom:20px;">
+                            <h4 style="color:var(--gold); margin-bottom:12px;"><i class="fas fa-receipt"></i> Submit Payment Proof</h4>
+                            <select id="payMethodSelect" class="form-select">
+                                <option value="Easypaisa (03379827882)">Easypaisa (03379827882)</option>
+                                <option value="JazzCash (03705519562)">JazzCash (03705519562)</option>
+                                <option value="Sadapay (03705519562)">Sadapay (03705519562)</option>
+                                <option value="Payoneer International (96803384)">Payoneer International (96803384)</option>
+                            </select>
+                            <input type="text" id="payUsernameInput" class="form-input" placeholder="Sender Account Title / Name">
+                            <input type="text" id="payTidInput" class="form-input" placeholder="Transaction ID (TID)">
+                            <label style="font-size:0.75rem; color:var(--text-muted); display:block; margin-bottom:5px;">Attach Receipt Screenshot:</label>
+                            <input type="file" id="payProofFile" class="form-input" accept="image/*" style="padding:9px;">
+                            <button class="btn-primary" style="width:100%; justify-content:center;" onclick="submitPaymentProof()">Submit for Verification</button>
+
+                            <div id="paymentStatusDisplay" style="margin-top:12px; font-size:0.8rem; text-align:center; padding:10px; border-radius:12px; background:rgba(255,255,255,0.04); display:none;">
+                                Status: <strong id="payStatusBadge" style="color:var(--gold);">Pending Admin Review</strong>
+                            </div>
+                        </div>
+
+                        <div style="background:rgba(255,255,255,0.02); padding:20px; border-radius:18px; border:1px solid var(--border);">
+                            <h4 style="color:var(--accent); margin-bottom:10px;"><i class="fas fa-file-signature"></i> E-Sign Contract & Review</h4>
+                            <div style="display:flex; gap:8px; margin-bottom:12px;">
+                                <input type="text" id="clientESignInput" class="form-input" placeholder="Full Name to Sign" style="margin:0;">
+                                <button class="btn-outline" style="padding:10px 14px;" onclick="submitESignContract()">Sign</button>
+                            </div>
+                            <select id="clientRatingScore" class="form-select">
+                                <option value="5">⭐⭐⭐⭐⭐ (5/5) Exceptional Excellence</option>
+                                <option value="4">⭐⭐⭐⭐ (4/5) Very Satisfied</option>
+                            </select>
+                            <input type="text" id="clientFeedbackComment" class="form-input" placeholder="Write a quick review...">
+                            <button class="btn-primary" style="width:100%; justify-content:center; padding:10px;" onclick="submitClientFeedback()">Submit Review</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS & FAQ -->
+    <section class="section">
+        <div class="grid-2">
+            <div data-aos="fade-right">
+                <div class="badge-pill"><i class="fas fa-star"></i> Client Trust</div>
+                <h2 style="font-size:2rem; margin-bottom:20px;">Global Client Endorsements</h2>
+                
+                <div class="glass-card" style="margin-bottom:15px; padding:22px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <strong>Alexander Vance (USA)</strong>
+                        <span style="color:var(--gold);">★★★★★</span>
+                    </div>
+                    <p style="font-size:0.88rem; color:var(--text-muted);">"Prime Solutions delivered our enterprise dashboard ahead of schedule. Easy payment verification through Payoneer and seamless communication!"</p>
+                </div>
+
+                <div class="glass-card" style="padding:22px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                        <strong>Tariq Mahmood (UAE)</strong>
+                        <span style="color:var(--gold);">★★★★★</span>
+                    </div>
+                    <p style="font-size:0.88rem; color:var(--text-muted);">"Exceptional architecture quality, competitive rates, and a very transparent milestone tracking portal."</p>
+                </div>
+            </div>
+
+            <div data-aos="fade-left">
+                <div class="badge-pill"><i class="fas fa-question-circle"></i> FAQ</div>
+                <h2 style="font-size:2rem; margin-bottom:20px;">Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How do I submit payment proof? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Log in to the Client Portal above, choose your payment channel (Easypaisa, JazzCash, Sadapay, or Payoneer), enter your TID and upload the screenshot. Admin will verify it promptly.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Are project quotes and demos completely free? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Yes! All initial consultations, live demos, and custom PDF project estimates are 100% free with zero obligation.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Who leads Prime Solutions? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-a">Prime Solutions is founded and led by Muhammad Nazim as Chief Executive Officer and Principal Web Architect.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h3 style="font-size:1.5rem; margin-bottom:12px; color:var(--primary);">PRIME SOLUTIONS</h3>
+                <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:15px;">Global IT Enterprise Agency specializing in custom web systems, AI automation, and secure Fintech architecture.</p>
+                <div class="social-icons">
+                    <a href="https://chat.whatsapp.com/D6QqMvZFBqLE4Hu4MsYEL5?s=cl&p=a&ilr=1" target="_blank" style="color:var(--whatsapp);"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61590925586953" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/mr_nazim073?igsh=MXd4d2hmcWNvNjVsdQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/muhammad-nazim-7401b6310" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://youtube.com/@crazykhantv" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 style="margin-bottom:15px;">Quick Navigation</h4>
+                <ul style="list-style:none; font-size:0.9rem; display:flex; flex-direction:column; gap:10px;">
+                    <li><a href="#services" style="color:var(--text-muted); text-decoration:none;">Enterprise Services</a></li>
+                    <li><a href="#portfolio" style="color:var(--text-muted); text-decoration:none;">Live Portfolio</a></li>
+                    <li><a href="#estimator" style="color:var(--text-muted); text-decoration:none;">Cost Calculator</a></li>
+                    <li><a href="#portal" style="color:var(--text-muted); text-decoration:none;">Client Login Portal</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="margin-bottom:15px;">Corporate Headquarters</h4>
+                <div style="font-size:0.88rem; color:var(--text-muted); display:flex; flex-direction:column; gap:12px;">
+                    <div><i class="fas fa-phone-alt" style="color:var(--primary); margin-right:8px;"></i> <a href="tel:03705519562" style="color:var(--text-color); text-decoration:none;">0370 5519562</a></div>
+                    <div><i class="fab fa-whatsapp" style="color:var(--whatsapp); margin-right:8px;"></i> <a href="https://wa.me/923379827882" style="color:var(--text-color); text-decoration:none;">0337 9827882 (Direct)</a></div>
+                    <div><i class="fas fa-envelope" style="color:var(--primary); margin-right:8px;"></i> <a href="mailto:webhub262@gmail.com" style="color:var(--text-color); text-decoration:none;">webhub262@gmail.com</a></div>
+                    <div><i class="fas fa-map-marker-alt" style="color:var(--accent); margin-right:8px;"></i> Karachi & Islamabad, Pakistan</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align:center; padding-top:25px; border-top:1px solid var(--border); font-size:0.8rem; color:var(--text-muted);">
+            PRIME SOLUTIONS GLOBAL &copy; 2026 | ARCHITECTED BY MUHAMMAD NAZIM ENTERPRISE
+        </div>
+    </footer>
+
+    <!-- Floating Widgets -->
+    <a href="https://chat.whatsapp.com/D6QqMvZFBqLE4Hu4MsYEL5?s=cl&p=a&ilr=1" target="_blank" class="whatsapp-float" title="Join Official WhatsApp Group">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+
+
+    <!-- Eagle Eye Security Modal (Tap Logo 5x) -->
+    <div id="eagle-eye-modal">
+        <div class="eagle-box">
+            <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-shield-alt"></i> Eagle Eye Security</h3>
+            <p style="font-size: 0.8rem; color:var(--text-muted); margin-bottom: 18px;">Enter Access Key to Open Admin CRM Hub</p>
+            <input type="password" id="eagleKeyInput" class="form-input" placeholder="••••" maxlength="4" style="text-align:center; font-size:1.3rem; letter-spacing:6px;">
+            <button class="btn-primary" style="width:100%; justify-content:center;" onclick="verifyEagleKey()">Authorize Access</button>
+            <button style="background:transparent; border:none; color:var(--text-muted); margin-top:15px; cursor:pointer;" onclick="closeEagleModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Ultimate Admin CRM & Command Hub Modal -->
+    <div id="admin-panel-modal">
+        <div style="max-width: 850px; margin: 20px auto; background: var(--bg-alt); border: 1px solid var(--primary); padding: 30px; border-radius: 28px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary); font-size: 1.4rem;"><i class="fas fa-users-cog"></i> Ultimate Admin CRM & Command Hub</h2>
+                <i class="fas fa-times" style="cursor:pointer; font-size: 1.3rem;" onclick="closeAdminPanel()"></i>
+            </div>
+            
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:20px; text-align:center;">
+                <div class="glass-card" style="padding:15px;"><span style="font-size:0.75rem; color:var(--text-muted);">Registered Clients</span><br><strong id="analyticsVisitorCount" style="color:var(--primary); font-size:1.2rem;">0</strong></div>
+                <div class="glass-card" style="padding:15px;"><span style="font-size:0.75rem; color:var(--text-muted);">Active Projects</span><br><strong id="analyticsProjectCount" style="color:var(--gold); font-size:1.2rem;">0</strong></div>
+                <div class="glass-card" style="padding:15px;"><span style="font-size:0.75rem; color:var(--text-muted);">Est. Agency Rev</span><br><strong style="color:var(--accent); font-size:1.2rem;">$15.2k+</strong></div>
+            </div>
+
+            <div class="glass-card" style="padding:18px; margin-bottom:18px;">
+                <h4 style="color:var(--primary); margin-bottom:10px;"><i class="fas fa-bullhorn"></i> Global Client Portal Notice</h4>
+                <div style="display:flex; gap:10px;">
+                    <input type="text" id="broadcastMsgInput" class="form-input" placeholder="Enter broadcast announcement..." style="margin:0;">
+                    <button class="btn-primary" onclick="sendBroadcastNotice()">Broadcast</button>
+                </div>
+            </div>
+
+            <!-- Payment Proofs Verification Queue with Clear Option -->
+            <div class="glass-card" style="padding:18px; margin-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <h4 style="color:var(--gold);"><i class="fas fa-receipt"></i> Payment Proofs Verification Queue</h4>
+                    <button class="filter-btn" style="background:#ff4757; color:#fff; padding:4px 10px; font-size:0.7rem;" onclick="adminClearAllPayments()">Clear All Payments</button>
+                </div>
+                <div id="adminPaymentProofsContainer" style="max-height: 160px; overflow-y: auto; font-size: 0.8rem;">Loading...</div>
+            </div>
+
+            <div class="glass-card" style="padding:18px; margin-bottom:18px;">
+                <h4 style="color:var(--primary); margin-bottom:10px;"><i class="fas fa-cloud-upload-alt"></i> Assign Document to Client Vault</h4>
+                <div class="grid-3" style="gap:10px;">
+                    <input type="text" id="adminDocClientUid" class="form-input" placeholder="Client UID" style="margin:0;">
+                    <input type="text" id="adminDocTitle" class="form-input" placeholder="Document Title" style="margin:0;">
+                    <input type="text" id="adminDocUrl" class="form-input" placeholder="File URL" style="margin:0;">
+                </div>
+                <button class="btn-primary" style="margin-top:10px; padding:10px 20px;" onclick="adminUploadClientDocument()">Upload to Vault</button>
+            </div>
+
+            <div class="glass-card" style="padding:18px; margin-bottom:18px;">
+                <h4 style="color:var(--primary); margin-bottom:10px;"><i class="fas fa-folder-plus"></i> Add/Remove Portfolio Project</h4>
+                <div class="grid-2" style="gap:10px;">
+                    <input type="text" id="adminProjTitle" class="form-input" placeholder="Project Title" style="margin:0;">
+                    <input type="text" id="adminProjCategory" class="form-input" placeholder="Category (automation, fintech, chat)" style="margin:0;">
+                    <input type="text" id="adminProjImg" class="form-input" placeholder="Unsplash Image URL" style="margin:0;">
+                    <input type="text" id="adminProjLink" class="form-input" placeholder="Live Project URL" style="margin:0;">
+                </div>
+                <input type="text" id="adminProjDesc" class="form-input" placeholder="Short description..." style="margin-top:10px;">
+                <div style="display:flex; gap:10px;">
+                    <button class="btn-primary" style="padding:10px 18px;" onclick="adminAddPortfolioItem()">Add Project</button>
+                    <button class="filter-btn" style="background:#ff4757; color:#fff; padding:10px 18px;" onclick="adminRemoveLastPortfolioItem()">Remove Last</button>
+                </div>
+            </div>
+
+            <div class="grid-2" style="gap:18px; margin-bottom:18px;">
+                <!-- AI Chatbot Leads with Clear Option -->
+                <div class="glass-card" style="padding:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="color:var(--primary);"><i class="fas fa-headset"></i> AI Chatbot Leads</h4>
+                        <button class="filter-btn" style="background:#ff4757; color:#fff; padding:4px 10px; font-size:0.7rem;" onclick="adminClearAllLeads()">Clear Leads</button>
+                    </div>
+                    <div id="adminLeadsListContainer" style="max-height: 150px; overflow-y: auto; font-size: 0.8rem;">Loading...</div>
+                </div>
+
+                <div class="glass-card" style="padding:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <h4 style="color:var(--primary);"><i class="fas fa-comments"></i> Live Chat Logs</h4>
+                        <button class="filter-btn" style="background:#ff4757; color:#fff; padding:4px 10px; font-size:0.7rem;" onclick="adminClearAllChats()">Clear Chats</button>
+                    </div>
+                    <div id="adminChatLogsContainer" style="max-height: 110px; overflow-y: auto; font-size: 0.78rem; margin-bottom:8px;">Loading...</div>
+                    <div style="display:flex; gap:6px;">
+                        <input type="text" id="adminReplyInput" class="form-input" placeholder="Direct reply..." style="margin:0; padding:8px;">
+                        <button class="btn-primary" style="padding:8px 14px;" onclick="sendAdminDirectReply()">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <h4 style="margin-bottom:10px;">Registered Client Accounts:</h4>
+            <div id="adminUserListContainer">Loading...</div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 750, once: true });
+        
+        let visitorUid = localStorage.getItem('prime_visitor_uid');
+        if (!visitorUid) {
+            visitorUid = 'visitor_' + Math.random().toString(36).substring(2) + Date.now();
+            localStorage.setItem('prime_visitor_uid', visitorUid);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('prime_theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                const icon = document.getElementById('theme-icon');
+                if(icon) icon.className = 'fas fa-sun';
+            }
+            
+            fetchLiveCryptoRates();
+            setInterval(fetchLiveCryptoRates, 60000);
+            recalculateEstimate();
+
+            const checkFirebaseReady = setInterval(() => {
+                if (window.auth && window.db) {
+                    clearInterval(checkFirebaseReady);
+                    initPortfolioSync();
+                    checkGlobalBroadcast();
+                    setupAuthStateListener();
+                }
+            }, 100);
+        });
+
+        function updateTimezones() {
+            const now = new Date();
+            document.getElementById('tz-nyc').innerText = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit' });
+            document.getElementById('tz-lon').innerText = now.toLocaleTimeString('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' });
+            document.getElementById('tz-dxb').innerText = now.toLocaleTimeString('en-AE', { timeZone: 'Asia/Dubai', hour: '2-digit', minute: '2-digit' });
+            document.getElementById('tz-isl').innerText = now.toLocaleTimeString('en-PK', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateTimezones, 1000);
+        updateTimezones();
+
+        async function fetchLiveCryptoRates() {
+            try {
+                const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd");
+                const data = await res.json();
+                if(data.bitcoin) document.getElementById('rate-btc').innerText = "$" + data.bitcoin.usd.toLocaleString();
+                if(data.ethereum) document.getElementById('rate-eth').innerText = "$" + data.ethereum.usd.toLocaleString();
+            } catch(e) {
+                document.getElementById('rate-btc').innerText = "$67,400";
+                document.getElementById('rate-eth').innerText = "$3,420";
+            }
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'prime-toast';
+            toast.innerText = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('prime_theme', isLight ? 'light' : 'dark');
+            const icon = document.getElementById('theme-icon');
+            if(icon) icon.className = isLight ? 'fas fa-sun' : 'fas fa-adjust';
+            showToast(isLight ? "Switched to Light Mode" : "Switched to Dark Mode");
+        }
+
+        function setThemeAccent(primaryColor, secondaryColor) {
+            document.documentElement.style.setProperty('--primary', primaryColor);
+            document.documentElement.style.setProperty('--secondary', secondaryColor);
+            showToast("Accent Theme Updated!");
+        }
+
+        function filterWorks(category, btn) {
+            document.querySelectorAll('#portfolio .filter-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+            document.querySelectorAll('.work-item').forEach(item => {
+                item.style.display = (category === 'all' || item.getAttribute('data-category') === category) ? 'flex' : 'none';
+            });
+        }
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+        }
+
+        let calcCurrency = 'USD';
+        let currentCostVal = "$900.00 USD";
+
+        function switchCalcCurrency(curr) {
+            calcCurrency = curr;
+            document.getElementById('btn-usd').classList.toggle('active', curr === 'USD');
+            document.getElementById('btn-pkr').classList.toggle('active', curr === 'PKR');
+            recalculateEstimate();
+        }
+
+        function recalculateEstimate() {
+            let totalUsd = 0;
+            document.querySelectorAll('.scope-check:checked').forEach(cb => {
+                totalUsd += parseInt(cb.getAttribute('data-usd'));
+            });
+            if (totalUsd === 0) totalUsd = 250;
+
+            if (calcCurrency === 'USD') {
+                currentCostVal = `$${totalUsd.toLocaleString()}.00 USD`;
+            } else {
+                const pkrVal = totalUsd * 278.5;
+                currentCostVal = `₨${Math.round(pkrVal).toLocaleString()} PKR`;
+            }
+            document.getElementById('quote-display').innerText = currentCostVal;
+        }
+
+        function copyReferralLink() {
+            const linkInput = document.getElementById('clientReferralLink');
+            linkInput.select();
+            navigator.clipboard.writeText(linkInput.value);
+            showToast("Referral link copied to clipboard!");
+        }
+
+        async function submitPaymentProof() {
+            const user = window.auth.currentUser;
+            if(!user) { showToast("Please sign in to submit payment proof."); return; }
+            const method = document.getElementById('payMethodSelect').value;
+            const username = document.getElementById('payUsernameInput').value.trim();
+            const tid = document.getElementById('payTidInput').value.trim();
+            const fileInput = document.getElementById('payProofFile');
+
+            if(username && tid) {
+                if(fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = async function(e) {
+                        await savePaymentToDb(method, username, tid, e.target.result, user);
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else {
+                    await savePaymentToDb(method, username, tid, "", user);
+                }
+            } else {
+                showToast("Please enter username and TID number.");
+            }
+        }
+
+        async function savePaymentToDb(method, username, tid, proof, user) {
+            try {
+                await window.addDoc(window.collection(window.db, "agency_payments"), {
+                    uid: user.uid, email: user.email, method, username, tid, proof,
+                    status: "Pending", timestamp: window.serverTimestamp()
+                });
+                showToast("Payment proof submitted! Status: Pending Admin Approval.");
+                document.getElementById('payUsernameInput').value = "";
+                document.getElementById('payTidInput').value = "";
+                document.getElementById('paymentStatusDisplay').style.display = 'block';
+                document.getElementById('payStatusBadge').innerText = "Pending Admin Review";
+                document.getElementById('payStatusBadge').style.color = "var(--gold)";
+            } catch(e) { showToast("Failed to submit payment proof."); }
+        }
+
+        async function submitClientChangeRequest() {
+            const title = document.getElementById('clientChangeTitle').value.trim();
+            const desc = document.getElementById('clientChangeDesc').value.trim();
+            const user = window.auth.currentUser;
+            if(!user) { showToast("Please sign in first."); return; }
+            if(title) {
+                try {
+                    await window.addDoc(window.collection(window.db, "agency_changes"), {
+                        uid: user.uid, email: user.email, title, desc, status: "Submitted 🟡", timestamp: window.serverTimestamp()
+                    });
+                    showToast("Change request submitted successfully!");
+                    document.getElementById('clientChangeTitle').value = "";
+                    document.getElementById('clientChangeDesc').value = "";
+                } catch(e) { showToast("Failed to submit change request."); }
+            } else {
+                showToast("Please enter a title for your request.");
+            }
+        }
+
+        async function submitClientTicket() {
+            const ticket = document.getElementById('clientTicketInput').value.trim();
+            const user = window.auth.currentUser;
+            if(!user) { showToast("Please sign in first."); return; }
+            if(ticket) {
+                try {
+                    await window.addDoc(window.collection(window.db, "agency_tickets"), {
+                        uid: user.uid, email: user.email, ticket, status: "Open 🟡", timestamp: window.serverTimestamp()
+                    });
+                    showToast("Support ticket raised!");
+                    document.getElementById('clientTicketInput').value = "";
+                    loadClientTickets(user.uid);
+                } catch(e) { showToast("Failed to raise ticket."); }
+            }
+        }
+
+        async function loadClientTickets(uid) {
+            try {
+                const q = window.query(window.collection(window.db, "agency_tickets"), window.where("uid", "==", uid));
+                const snap = await window.getDocs(q);
+                let html = '';
+                snap.forEach(d => {
+                    const data = d.data();
+                    html += `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <strong>Ticket:</strong> ${data.ticket} — <span style="color:var(--primary);">${data.status}</span>
+                    </div>`;
+                });
+                document.getElementById('clientTicketsListContainer').innerHTML = html || '<p style="color:var(--text-muted);">No active tickets.</p>';
+            } catch(e) { console.error(e); }
+        }
+
+        async function submitESignContract() {
+            const name = document.getElementById('clientESignInput').value.trim();
+            if(name) {
+                showToast(`Contract digitally signed by ${name}!`);
+                document.getElementById('clientESignInput').value = "";
+            } else {
+                showToast("Please type your full name.");
+            }
+        }
+
+        async function generatePDFInvoice() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            doc.setFillColor(5, 8, 17);
+            doc.rect(0, 0, 210, 297, "F");
+            doc.setTextColor(0, 242, 254);
+            doc.setFontSize(22);
+            doc.text("PRIME SOLUTIONS GLOBAL", 20, 30);
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(12);
+            doc.text("Official Free Project Estimate & Quote", 20, 40);
+            doc.text("CEO: Muhammad Nazim | Web: web-hub-code.github.io/primesolutions/", 20, 48);
+            doc.setDrawColor(0, 242, 254);
+            doc.line(20, 55, 190, 55);
+            doc.setFontSize(11);
+            doc.text("Selected Scope Estimate: " + currentCostVal, 20, 72);
+            doc.text("Date Generated: " + new Date().toLocaleDateString(), 20, 82);
+            doc.text("Consultation & Live Demo: 100% FREE", 20, 92);
+            doc.text("WhatsApp Direct: +92 337 9827882", 20, 115);
+            doc.save("Prime_Solutions_Official_Quote.pdf");
+            showToast("Official PDF Quote Downloaded!");
+        }
+
+        async function submitServiceBooking() {
+            const name = document.getElementById('bookingName').value.trim();
+            const email = document.getElementById('bookingEmail').value.trim();
+            const service = document.getElementById('bookingService').value;
+            const date = document.getElementById('bookingDate').value;
+            const notes = document.getElementById('bookingNotes').value.trim();
+
+            if(name && email && date) {
+                try {
+                    await window.addDoc(window.collection(window.db, "agency_bookings"), {
+                        name, email, service, date, notes, timestamp: window.serverTimestamp()
+                    });
+                    showToast("Free Demo booking confirmed!");
+                    document.getElementById('bookingName').value = "";
+                    document.getElementById('bookingEmail').value = "";
+                    document.getElementById('bookingDate').value = "";
+                    document.getElementById('bookingNotes').value = "";
+                } catch(e) { showToast("Error saving booking."); }
+            } else {
+                showToast("Please fill in Name, Email, and Date.");
+            }
+        }
+
+        async function submitClientFeedback() {
+            const score = document.getElementById('clientRatingScore').value;
+            const comment = document.getElementById('clientFeedbackComment').value.trim();
+            const user = window.auth.currentUser;
+            if(comment) {
+                try {
+                    await window.addDoc(window.collection(window.db, "agency_feedbacks"), {
+                        client_email: user ? user.email : 'Client', score, comment, timestamp: window.serverTimestamp()
+                    });
+                    showToast("Thank you for your review!");
+                    document.getElementById('clientFeedbackComment').value = "";
+                } catch(e) { showToast("Failed to submit review."); }
+            }
+        }
+
+        async function initPortfolioSync() {
+            if(!window.db) return;
+            window.onSnapshot(window.collection(window.db, "agency_portfolio"), (snapshot) => {
+                const container = document.getElementById('dynamicPortfolioContainer');
+                if(!container) return;
+                
+                let defaultHtml = `
+                    <div class="glass-card portfolio-card work-item" data-category="automation">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="WebHub">
+                        <div class="portfolio-body">
+                            <div>
+                                <span class="badge-pill" style="font-size:0.65rem;">AUTOMATION</span>
+                                <h3 style="margin-bottom:8px;">WebHub Command Center</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Centralized enterprise dashboard for asset monitoring with real-time API synchronization.</p>
+                            </div>
+                            <a href="https://web-hub-code.github.io/Web-hub/" target="_blank" class="btn-primary" style="width:100%; justify-content:center;">Explore WebHub <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="glass-card portfolio-card work-item" data-category="fintech">
+                        <img src="https://images.unsplash.com/photo-1621416894569-0f39ed31d247?auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="MintCrestGold">
+                        <div class="portfolio-body">
+                            <div>
+                                <span class="badge-pill" style="font-size:0.65rem; color:var(--gold); border-color:var(--gold);">FINTECH</span>
+                                <h3 style="margin-bottom:8px;">MintCrestGold Platform</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Luxury-grade investment vault system with automated ROI dividend tracking and reporting.</p>
+                            </div>
+                            <a href="https://gtv140.github.io/investment/" target="_blank" class="btn-primary" style="width:100%; justify-content:center; background:linear-gradient(135deg, var(--gold), #d97706);">Access Vault <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="glass-card portfolio-card work-item" data-category="chat">
+                        <img src="https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="Live Connect">
+                        <div class="portfolio-body">
+                            <div>
+                                <span class="badge-pill" style="font-size:0.65rem;">REAL-TIME SUITE</span>
+                                <h3 style="margin-bottom:8px;">Live Connect Suite</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">Zero-latency WebSocket communication system built for secure corporate networking.</p>
+                            </div>
+                            <a href="https://gtv140.github.io/Live-chat/" target="_blank" class="btn-primary" style="width:100%; justify-content:center;">Join Network <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                `;
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    defaultHtml += `
+                        <div class="glass-card portfolio-card work-item" data-category="${data.category}">
+                            <img src="${data.image}" class="portfolio-img" alt="${data.title}">
+                            <div class="portfolio-body">
+                                <div>
+                                    <span class="badge-pill" style="font-size:0.65rem;">${data.category.toUpperCase()}</span>
+                                    <h3 style="margin-bottom:8px;">${data.title}</h3>
+                                    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">${data.description || 'Custom enterprise deployment.'}</p>
+                                </div>
+                                <a href="${data.link}" target="_blank" class="btn-primary" style="width:100%; justify-content:center;">Launch Project <i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = defaultHtml;
+            });
+        }
+
+        async function adminAddPortfolioItem() {
+            const title = document.getElementById('adminProjTitle').value.trim();
+            const category = document.getElementById('adminProjCategory').value.trim().toLowerCase();
+            const image = document.getElementById('adminProjImg').value.trim();
+            const link = document.getElementById('adminProjLink').value.trim();
+            const description = document.getElementById('adminProjDesc').value.trim();
+
+            if(title && category && link) {
+                try {
+                    await window.addDoc(window.collection(window.db, "agency_portfolio"), {
+                        title, category, image: image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80', link, description,
+                        timestamp: window.serverTimestamp()
+                    });
+                    showToast("Project added!");
+                } catch(e) { showToast("Failed to add project."); }
+            }
+        }
+
+        async function adminRemoveLastPortfolioItem() {
+            try {
+                const snap = await window.getDocs(window.collection(window.db, "agency_portfolio"));
+                let lastDocId = null;
+                snap.forEach(d => { lastDocId = d.id; });
+                if(lastDocId) {
+                    await window.deleteDoc(window.doc(window.db, "agency_portfolio", lastDocId));
+                    showToast("Last custom project removed!");
+                }
+            } catch(e) { showToast("Failed to remove."); }
+        }
+
+        async function adminUploadClientDocument() {
+            const clientUid = document.getElementById('adminDocClientUid').value.trim();
+            const title = document.getElementById('adminDocTitle').value.trim();
+            const url = document.getElementById('adminDocUrl').value.trim();
+            if(clientUid && title && url) {
+                await window.addDoc(window.collection(window.db, "agency_vault"), { clientUid, title, url, timestamp: window.serverTimestamp() });
+                showToast("Document assigned to client vault!");
+            }
+        }
+
+        async function loadClientVault(uid) {
+            try {
+                const q = window.query(window.collection(window.db, "agency_vault"), window.where("clientUid", "==", uid));
+                const snap = await window.getDocs(q);
+                let html = '';
+                snap.forEach(d => {
+                    const data = d.data();
+                    html += `<div class="pay-row"><span><i class="fas fa-file-pdf" style="color:var(--primary);"></i> ${data.title}</span><a href="${data.url}" target="_blank" class="filter-btn" style="padding:4px 10px; text-decoration:none;">Download</a></div>`;
+                });
+                document.getElementById('clientVaultContainer').innerHTML = html || '<p style="color:var(--text-muted);">No custom documents assigned yet.</p>';
+            } catch(e) { console.error(e); }
+        }
+
+        async function adminUpdateMilestone(uid) {
+            const newProject = prompt("Enter Project Title:");
+            const newPhase = prompt("Enter Phase (Type 'Completed' for 100% completion):");
+            const finalLink = prompt("Enter Live Project URL (optional):", "https://");
+            if(newProject && newPhase) {
+                await window.setDoc(window.doc(window.db, "agency_users", uid), {
+                    assignedProject: newProject, currentPhase: newPhase, completedUrl: finalLink || ""
+                }, { merge: true });
+                showToast("Client project updated!");
+                loadAdminData();
+            }
+        }
+
+        async function adminDeleteUser(uid) {
+            if(confirm("Remove this user record?")) {
+                await window.deleteDoc(window.doc(window.db, "agency_users", uid));
+                showToast("User removed.");
+                loadAdminData();
+            }
+        }
+
+        async function adminApprovePayment(payId) {
+            await window.setDoc(window.doc(window.db, "agency_payments", payId), { status: "Approved ✅" }, { merge: true });
+            showToast("Payment Approved!");
+            loadAdminData();
+        }
+
+        async function adminRejectPayment(payId) {
+            await window.setDoc(window.doc(window.db, "agency_payments", payId), { status: "Rejected ❌" }, { merge: true });
+            showToast("Payment Rejected.");
+            loadAdminData();
+        }
+
+        async function adminClearAllPayments() {
+            if(confirm("Clear all payment verification records?")) {
+                const snap = await window.getDocs(window.collection(window.db, "agency_payments"));
+                let p = [];
+                snap.forEach(d => p.push(window.deleteDoc(window.doc(window.db, "agency_payments", d.id))));
+                await Promise.all(p);
+                showToast("All payment records cleared!");
+                loadAdminData();
+            }
+        }
+
+        async function adminClearAllLeads() {
+            if(confirm("Clear all AI chatbot leads?")) {
+                const snap = await window.getDocs(window.collection(window.db, "agency_chats_leads"));
+                let p = [];
+                snap.forEach(d => p.push(window.deleteDoc(window.doc(window.db, "agency_chats_leads", d.id))));
+                await Promise.all(p);
+                showToast("AI chatbot leads cleared!");
+                loadAdminData();
+            }
+        }
+
+        async function adminClearAllChats() {
+            if(confirm("Clear all chat logs?")) {
+                const snap = await window.getDocs(window.collection(window.db, "agency_chats"));
+                let p = [];
+                snap.forEach(d => p.push(window.deleteDoc(window.doc(window.db, "agency_chats", d.id))));
+                await Promise.all(p);
+                showToast("Chats cleared!");
+                loadAdminData();
+            }
+        }
+
+        let tapCount = 0;
+        let tapTimer = null;
+        document.getElementById('eagleLogo').addEventListener('click', (e) => {
+            e.preventDefault();
+            tapCount++;
+            clearTimeout(tapTimer);
+            if (tapCount >= 5) {
+                tapCount = 0;
+                document.getElementById('eagle-eye-modal').style.display = 'flex';
+            } else {
+                tapTimer = setTimeout(() => { tapCount = 0; }, 1000);
+            }
+        });
+
+        function verifyEagleKey() {
+            if(document.getElementById('eagleKeyInput').value === '5426') {
+                document.getElementById('eagle-eye-modal').style.display = 'none';
+                document.getElementById('admin-panel-modal').style.display = 'block';
+                loadAdminData();
+            } else {
+                showToast('Invalid Access Key!');
+            }
+        }
+        function closeEagleModal() { document.getElementById('eagle-eye-modal').style.display = 'none'; }
+        function closeAdminPanel() { document.getElementById('admin-panel-modal').style.display = 'none'; }
+
+        async function saveUserToFirestore(user) {
+            const userRef = window.doc(window.db, "agency_users", user.uid);
+            const userSnap = await window.getDoc(userRef);
+            if (!userSnap.exists()) {
+                await window.setDoc(userRef, {
+                    email: user.email, uid: user.uid,
+                    assignedProject: 'Custom Enterprise Web Architecture',
+                    currentPhase: 'Phase 2: Frontend Architecture & Firebase Core',
+                    completedUrl: '', loginTime: window.serverTimestamp()
+                }, { merge: true });
+            }
+        }
+
+        async function handleEmailRegister() {
+            const email = document.getElementById('userEmail').value;
+            const pass = document.getElementById('userPassword').value;
+            if(!email || !pass) return showToast("Enter email and password.");
+            try {
+                const res = await window.createUserWithEmailAndPassword(window.auth, email, pass);
+                await saveUserToFirestore(res.user);
+                showToast("Account created!");
+            } catch(err) { showToast(err.message); }
+        }
+
+        async function handleEmailLogin() {
+            const email = document.getElementById('userEmail').value;
+            const pass = document.getElementById('userPassword').value;
+            if(!email || !pass) return showToast("Enter email and password.");
+            try {
+                const res = await window.signInWithEmailAndPassword(window.auth, email, pass);
+                await saveUserToFirestore(res.user);
+                showToast("Signed in!");
+            } catch(err) { showToast(err.message); }
+        }
+
+        async function handleGoogleLogin() {
+            try {
+                const res = await window.signInWithPopup(window.auth, new window.GoogleAuthProvider());
+                await saveUserToFirestore(res.user);
+                showToast("Signed in with Google!");
+            } catch(err) { showToast(err.message); }
+        }
+
+        async function handleLogout() {
+            await window.signOut(window.auth);
+            showToast("Signed out.");
+        }
+
+        function setupAuthStateListener() {
+            window.onAuthStateChanged(window.auth, async (user) => {
+                if (user) {
+                    document.getElementById('loggedOutView').style.display = 'none';
+                    document.getElementById('loggedInView').style.display = 'block';
+                    document.getElementById('clientEmailDisplay').innerText = user.email;
+                    document.getElementById('clientAvatarInitial').innerText = user.email ? user.email.charAt(0).toUpperCase() : 'U';
+                    document.getElementById('clientReferralLink').value = `https://web-hub-code.github.io/primesolutions/?ref=${user.uid}`;
+
+                    loadClientVault(user.uid);
+                    loadClientTickets(user.uid);
+
+                    const userDoc = await window.getDoc(window.doc(window.db, "agency_users", user.uid));
+                    if(userDoc.exists()) {
+                        const data = userDoc.data();
+                        if(data.assignedProject) document.getElementById('clientProjectTitle').innerText = data.assignedProject;
+                        if(data.currentPhase) {
+                            document.getElementById('clientCurrentPhase').innerText = data.currentPhase;
+                            if(data.currentPhase.toLowerCase().includes('complet') || data.currentPhase.toLowerCase().includes('100%')) {
+                                document.getElementById('projectCompleteCelebrationBox').style.display = 'block';
+                                document.getElementById('clientProgressBar').style.width = '100%';
+                                if(data.completedUrl) document.getElementById('clientFinalProjectLink').href = data.completedUrl;
+                                confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+                            }
+                        }
+                    }
+
+                    const paySnap = await window.getDocs(window.query(window.collection(window.db, "agency_payments"), window.where("uid", "==", user.uid)));
+                    paySnap.forEach(pDoc => {
+                        const pData = pDoc.data();
+                        document.getElementById('paymentStatusDisplay').style.display = 'block';
+                        document.getElementById('payStatusBadge').innerText = pData.status;
+                        document.getElementById('payStatusBadge').style.color = pData.status.includes('Approved') ? 'var(--whatsapp)' : (pData.status.includes('Rejected') ? '#ff4757' : 'var(--gold)');
+                    });
+                } else {
+                    document.getElementById('loggedOutView').style.display = 'block';
+                    document.getElementById('loggedInView').style.display = 'none';
+                }
+            });
+        }
+
+        async function loadAdminData() {
+            const container = document.getElementById('adminUserListContainer');
+            const leadsContainer = document.getElementById('adminLeadsListContainer');
+            const chatLogsContainer = document.getElementById('adminChatLogsContainer');
+            const paymentProofsContainer = document.getElementById('adminPaymentProofsContainer');
+            
+            try {
+                const querySnapshot = await window.getDocs(window.collection(window.db, "agency_users"));
+                let html = '', count = 0;
+                querySnapshot.forEach((docSnap) => {
+                    count++;
+                    const data = docSnap.data();
+                    html += `<div class="user-row-admin">
+                        <span><strong>${data.email || 'N/A'}</strong><br><small style="color:var(--text-muted);">UID: ${docSnap.id}</small></span>
+                        <div style="display:flex; gap:6px;">
+                            <button class="filter-btn" style="padding:5px 10px; font-size:0.75rem; background:var(--primary); color:#000;" onclick="adminUpdateMilestone('${docSnap.id}')">Manage</button>
+                            <button class="filter-btn" style="padding:5px 10px; font-size:0.75rem; background:#ff4757; color:#fff;" onclick="adminDeleteUser('${docSnap.id}')">Delete</button>
+                        </div>
+                    </div>`;
+                });
+                document.getElementById('analyticsVisitorCount').innerText = count;
+                document.getElementById('analyticsProjectCount').innerText = count;
+                container.innerHTML = html || '<p style="color:var(--text-muted);">No clients yet.</p>';
+
+                const paySnapshot = await window.getDocs(window.collection(window.db, "agency_payments"));
+                let payHtml = '';
+                paySnapshot.forEach(pDoc => {
+                    const pData = pDoc.data();
+                    let proofLink = pData.proof ? `<br><a href="${pData.proof}" target="_blank" style="color:var(--primary);">View Receipt</a>` : '';
+                    payHtml += `<div class="user-row-admin">
+                        <div><strong>${pData.email}</strong> (${pData.method})<br><small>User: ${pData.username} | TID: <strong>${pData.tid}</strong> | ${pData.status}</small>${proofLink}</div>
+                        <div style="display:flex; gap:6px;">
+                            <button class="filter-btn" style="background:var(--whatsapp); color:#fff; padding:5px 10px; font-size:0.75rem;" onclick="adminApprovePayment('${pDoc.id}')">Approve</button>
+                            <button class="filter-btn" style="background:#ff4757; color:#fff; padding:5px 10px; font-size:0.75rem;" onclick="adminRejectPayment('${pDoc.id}')">Reject</button>
+                        </div>
+                    </div>`;
+                });
+                paymentProofsContainer.innerHTML = payHtml || '<p style="color:var(--text-muted);">No payment proofs yet.</p>';
+
+                const leadsSnapshot = await window.getDocs(window.collection(window.db, "agency_chats_leads"));
+                let leadsHtml = '';
+                leadsSnapshot.forEach(d => { leadsHtml += `<div style="padding:5px 0; border-bottom:1px solid var(--border);"><strong>${d.data().lead_name}:</strong> ${d.data().interest}</div>`; });
+                leadsContainer.innerHTML = leadsHtml || '<p style="color:var(--text-muted);">No leads yet.</p>';
+
+                const chatsSnapshot = await window.getDocs(window.collection(window.db, "agency_chats"));
+                let chatsHtml = '';
+                chatsSnapshot.forEach(d => { chatsHtml += `<div style="padding:4px 0; border-bottom:1px solid var(--border);"><strong>[${d.data().sender}]:</strong> ${d.data().message}</div>`; });
+                chatLogsContainer.innerHTML = chatsHtml || '<p style="color:var(--text-muted);">No chat logs.</p>';
+            } catch(e) { console.error(e); }
+        }
+
+        async function sendAdminDirectReply() {
+            const replyText = document.getElementById('adminReplyInput').value.trim();
+            if(replyText) {
+                await window.addDoc(window.collection(window.db, "agency_chats"), {
+                    message: replyText, sender: "Admin (Muhammad Nazim) 👑", uid: visitorUid, timestamp: window.serverTimestamp()
+                });
+                showToast("Reply sent!");
+                document.getElementById('adminReplyInput').value = "";
+                loadAdminData();
+            }
+        }
+
+        async function sendBroadcastNotice() {
+            const msg = document.getElementById('broadcastMsgInput').value.trim();
+            if(msg) {
+                await window.setDoc(window.doc(window.db, "agency_settings", "broadcast"), { message: msg, timestamp: window.serverTimestamp() });
+                showToast("Broadcast sent!");
+                document.getElementById('broadcastMsgInput').value = "";
+            }
+        }
+
+        function checkGlobalBroadcast() {
+            window.onSnapshot(window.doc(window.db, "agency_settings", "broadcast"), (docSnap) => {
+                if(docSnap.exists() && docSnap.data().message) {
+                    document.getElementById('clientBroadcastText').innerText = docSnap.data().message;
+                    document.getElementById('clientBroadcastBanner').style.display = 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
